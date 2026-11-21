@@ -1,17 +1,17 @@
 # Module 1: Core Infrastructure and Domain Controller Setup
 
-On WMware Fusion, install two VMs - Windows Server 2022 and Windows 10 Pro - in order to emulate a mini enterprise environment.
-
+On VMware Fusion, install two VMs - Windows Server 2022 and Windows 10 Pro - in order to emulate a mini enterprise environment.
 
 ## Overview
 
-**1. On Windows Server, configure static TCP/IPv4 properties**
+**1. On Windows Server, configure static TCP/IPv4 properties:**
 - Open the `Run` dialog (`Win Key + R`) → enter `ncpa.cpl` and hit `Enter`
 - Right-click the active network interface and select `Properties`
 - Select `Internet Protocol Version 4 (TCP/IPv4)` and assign:
   - `IP Address`: `192.168.50.10`
   - `Subnet Mask`: `255.255.255.0`
   - `Preferred DNS Server`: `127.0.0.1` (pointing to localhost for initial AD DNS setup) 
+  
 <details>
 <summary>View Screenshot</summary>
 <br />
@@ -20,9 +20,10 @@ On WMware Fusion, install two VMs - Windows Server 2022 and Windows 10 Pro - in 
 </p>
 </details>
 
----
+___
 
-**2. Add the Active Directory Domain Services server role**
+
+**2. Add the Active Directory Domain Services server role:**
 - On Server Manager: `Manage` → `Add Roles and Features`
 - Select `Role-based or feature-based installation` → click `Next` 
 - Select server from the server pool (`DC-01`) or just click `Next`
@@ -42,7 +43,7 @@ On WMware Fusion, install two VMs - Windows Server 2022 and Windows 10 Pro - in 
 ___
 
 
-**3. Promote the server to a domain controller**
+**3. Promote the server to a domain controller:**
 - Click the blue link at the top of the wizard window that says `Promote this server to a domain controller`
 - Select `Add a new forest`
 - In the `Root domain name` field, enter `lab.local`
@@ -60,7 +61,8 @@ ___
 
 ___
 
-**4. If not done on install, rename server to** `DC-01` to follow good naming conventions (and replace the standard ugly name)
+
+**4. If not done on install, rename server to:** `DC-01` to follow good naming conventions (and replace the standard ugly name)
 - Using PowerShell, run `Rename-Computer -NewName "DC-01" -Restart`
 - The machine will reboot to apply the changes
 
@@ -74,7 +76,8 @@ ___
 
 ___
 
-**5. Check if core services were running correctly after rebooting**
+
+**5. Check that core services are running correctly after rebooting:**
 - On PowerShell, run `Get-Service -Name adws, dns, kdc, ntds, netlogon`
   - ADWS: Web services interface enabling PowerShell and modern remote AD management
   - DNS: Name resolution engine used to locate Domain Controllers and manage SRV records
@@ -92,14 +95,15 @@ ___
 
 ___
 
-**6. Test DNS resolution on newly configured server**
+
+**6. Test DNS resolution on newly configured server:**
 - On PowerShell, run `Resolve-DnsName -Name DC-01.lab.local`:
   - Asks DNS to convert the hostname into an IP address (IPv4 and IPv6)
   - Displays DNS lookup information like record types and TTL (Time-To-Live)
   - Checks if the machine can successfully reach Active Directory's DNS
 - `DC-01.lab.local` is a Fully Qualified Domain Name (FQDN)
   - `DC-01` is the hostname (the unique name of the virtual machine or server on the network)
-  - `lab.local` is the Active Directory domain name (that the machine or server belongs to)
+  - `lab.local` is the Active Directory domain name that the machine or server belongs to
 
 <details>
 <summary>View Screenshot</summary>

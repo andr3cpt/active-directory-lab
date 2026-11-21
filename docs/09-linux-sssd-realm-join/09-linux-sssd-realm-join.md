@@ -1,5 +1,5 @@
 # Module 9: Linux Client Join (via SSSD and `realmd`)
-Join a Linux VM (in this case the ZorinOS distro) to the domain using SSSD (System Security Services Daemon) and `realmd`.<br />
+Join a Linux VM (in this case ZorinOS) to the domain using SSSD (System Security Services Daemon) and `realmd`.<br />
 
 | Tool | Role |
 |---|---|
@@ -13,7 +13,7 @@ Join a Linux VM (in this case the ZorinOS distro) to the domain using SSSD (Syst
 - Before adding the ZorinOS VM to the domain, make sure it's on the same subnet (`192.168.50.0`)
 - Run `resolvectl status`; it should show the DNS server as `192.168.50.10` and the DNS domain as `lab.local`
 - Run `ip a show ens33 | grep "inet "` to check if ZorinOS is already getting an IPv4 address from the domain pool
-- Install crucial Linux packages:
+- Install the required Linux packages:
   ```sh
   sudo apt install sssd-ad sssd-tools realmd adcli
   ```
@@ -26,9 +26,10 @@ Join a Linux VM (in this case the ZorinOS distro) to the domain using SSSD (Syst
 </p>
 </details>
 
----
+___
 
-**2. Verify the domain is discoverable via DNS wtih `realmd`:**
+
+**2. Verify the domain is discoverable via DNS with `realmd`:**
   ```sh
   sudo realm -v discover DC-01.lab.local
   ```
@@ -41,7 +42,8 @@ Join a Linux VM (in this case the ZorinOS distro) to the domain using SSSD (Syst
 </p>
 </details>
 
----
+___
+
 
 **3. Join the domain with `realmd`:**
   ```sh
@@ -59,10 +61,11 @@ Join a Linux VM (in this case the ZorinOS distro) to the domain using SSSD (Syst
 </p>
 </details>
 
----
+___
+
 
 **4. Verify computer creation on AD:**
-  - On ADUC, navigate to the default `Computers` container to verify that `ZORINOS` was succesfully joined
+  - On ADUC, navigate to the default `Computers` container to verify that `ZORINOS` was successfully joined
   - Move `ZORINOS` to the custom `Corp/Workstations` OU
 
 <details>
@@ -77,7 +80,7 @@ Join a Linux VM (in this case the ZorinOS distro) to the domain using SSSD (Syst
 
 **5. Check the SSSD config file:**
   - Run `sudo cat /etc/sssd/sssd.conf` to check that the information is correct
-  > Important: the file must have permissions `0600` and ownership `root:root` or else SSSD won’t start
+  > Important: the file must have permissions `0600` and ownership `root:root` or else SSSD won't start
 
 <details>
 <summary>View Screenshot</summary>
@@ -87,7 +90,8 @@ Join a Linux VM (in this case the ZorinOS distro) to the domain using SSSD (Syst
 </p>
 </details>
 
----
+___
+
 
 **6. Set up home directory with PAM and get domain user ID info:**
   - `realm` does not set up a home directory for the network users to get when they log on
@@ -95,9 +99,9 @@ Join a Linux VM (in this case the ZorinOS distro) to the domain using SSSD (Syst
     ```sh
     sudo pam-auth-update --enable mkhomedir
     ```
-  - Check if the `pam_mkhomedir.so` session file exists:
+  - Verify that `pam_mkhomedir.so` was added to the session configuration:
     ```sh
-    grep pam_mkhomedir /etc/common.d/common-session
+    grep pam_mkhomedir /etc/pam.d/common-session
     ```
     > A session file defines what happens when a user session starts and ends—such as opening a terminal, logging in over SSH, running `sudo`, or logging out.
   - Fetch info about an existing AD user (e.g. `hsolo`):
@@ -116,6 +120,7 @@ Join a Linux VM (in this case the ZorinOS distro) to the domain using SSSD (Syst
 
 ___
 
+
 **7. Log in to ZorinOS with an AD user:**
   - Log in with `hsolo` from the terminal with `sudo login`
   - Log in with `hsolo` from the ZorinOS lockscreen
@@ -130,5 +135,3 @@ ___
   <img src="assets/07b-desktop-login.png" alt="desktop log in" width="600" />
 </p>
 </details>
-
----

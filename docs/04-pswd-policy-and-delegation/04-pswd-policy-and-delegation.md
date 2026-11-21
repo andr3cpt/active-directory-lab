@@ -4,9 +4,9 @@ Delegate password reset capabilities to the Helpdesk group. Domain password poli
 ## Overview
 
 **1. Configure Domain Password Policy**: 
-- On the Group Policy Management Editor, navigate to `Default Domain Policy` → `Account Policies` → `Password Policy` in GPMC
- - Check `Define this policy setting` and set et a maximum password age (e.g. 30 days)
- - Do the same for the minimum passowrd length (e.g. 8 characters)
+- On the Group Policy Management Editor, navigate to `Computer Configuration` → `Policies` → `Windows Settings` → `Security Settings` → `Account Policies` → `Password Policy`
+ - Check `Define this policy setting` and set a maximum password age (e.g. 30 days)
+ - Do the same for the minimum password length (e.g. 8 characters)
 
 <details>
 <summary>View Screenshots</summary>
@@ -21,29 +21,30 @@ Delegate password reset capabilities to the Helpdesk group. Domain password poli
 
 ___
 
+
 **2. Password test on new user**
-- Create a new user `Leia Organa` (`lorgana`)
+- Create a new user named `Leia Organa` (`lorgana`)
 - Attempt to assign a non-compliant password
 
 <details>
 <summary>View Screenshot</summary>
 <br />
 <p align="center">
-  <img src="assets/02-ADDS-min-length-warning.png" alt="ADDS min length warning.png" width="600" />
+  <img src="assets/02-ADDS-min-length-warning.png" alt="AD DS min length warning" width="600" />
 </p>
 </details>
 
 ___
 
+
 **3. Create new Security Groups and assign members**:
-- On the `Corp` OU, right click and select `New` → `Group`
+- On the `Corp` OU, right-click and select `New` → `Group`
 - Name it `SG-IT-RW` and leave the default options
-- Right click on the group → `Properties` → `Members` tab → `Add`
+- Right-click the group → `Properties` → `Members` tab → `Add`
 - Search for `hsolo` and add it to the group
 - Do this again as follows: 
   - `SG-Helpdesk-RW` and add `lorgana` as a member
   - `SG-Finance-RW` and add `lskywalker` as a member
-
 
 <details>
 <summary>View Screenshot</summary>
@@ -55,11 +56,12 @@ ___
 
 ___
 
+
 **4. Create a Delegation Group to manage passwords** 
 - Right click `Users` → `Delegate Control...` 
 - On the Delegation of Control Wizard, add `SG-Helpdesk-RW` 
 - Check `Reset user passwords and force changes at next logon`
-> Now, whoever belongs to the Helpdesk group is allowed to manage user passowrds
+> Now, whoever belongs to the Helpdesk group is allowed to manage user passwords
 
 <details>
 <summary>View Screenshots</summary>
@@ -73,6 +75,7 @@ ___
 </details>
 
 ___
+
 
 **5. Verify explicit** `Reset password` **rights**:
 - On ADUC, click `View` → `Advanced Features`

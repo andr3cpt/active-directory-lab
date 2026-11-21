@@ -4,8 +4,8 @@ Use Group Policy Objects (GPOs) to lock down domain-joined Windows 10 endpoints 
 ## Overview
 
 **1. Create a new GPO within the Group Policy Management Console**:
-- Right click on `Corp` → `Create a GPO in this domain, and Link it here...` → name it `GPO-Workstation-Hardening`
-- Right click on `GPO-Workstation-Hardening` → `Edit`
+- Right-click on `Corp` → `Create a GPO in this domain, and Link it here...` → name it `GPO-Workstation-Hardening`
+- Right-click on `GPO-Workstation-Hardening` → `Edit`
 
 <details>
 <summary>View Screenshot</summary>
@@ -19,8 +19,8 @@ ___
 
 
 **2. Prevent the authenticated user from accessing the command prompt**:
-- Navigate to `User Configuration` → `Policies` → `Administrative Settings` → `System`
-- Open `Prevent access to the command prompt` and select `Enable`
+- Navigate to `User Configuration` → `Policies` → `Administrative Templates` → `System`
+- Open `Prevent access to the command prompt` and select `Enabled`
 
 <details>
 <summary>View Screenshot</summary>
@@ -34,8 +34,8 @@ ___
 
 
 **3. Prevent the authenticated user from accessing the Control Panel and PC Settings**:
-- Navigate to `User Configuration` → `Policies` → `Administrative Settings` → `Control Panel`
-- Open `Prohibit access to Control Panel and and PC settings` and select `Enable`
+- Navigate to `User Configuration` → `Policies` → `Administrative Templates` → `Control Panel`
+- Open `Prohibit access to Control Panel and and PC settings` and select `Enabled`
 
 <details>
 <summary>View Screenshot</summary>
@@ -52,7 +52,7 @@ ___
 - On the `Group Policy Management Console`: Expand the domain → right-click `Workstations` OU → `Group Policy Update...`
 - Click `Yes` to force a refresh on all computers in that OU across the network
 - Attempt to launch `cmd.exe` as a domain user (e.g. `hsolo`)
-- Attempt to open `Control Panel` or `System Settings`
+- Attempt to open `Control Panel` or `Settings`
 
 <details>
 <summary>View Screenshots</summary>

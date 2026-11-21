@@ -1,7 +1,8 @@
-# Module 8: DHCP Configuration and Client Join (DCHP lease)
+# Module 8: DHCP Configuration and Client Join (DHCP lease)
 Install the DHCP role on `DC-01` to turn it into a DHCP server.<br />
 Set separate scopes to simulate an enterprise network.<br />
-Join another client machine `WIN-DHCP` to the domain by obtaining a reserved IP lease.
+Join another client machine `WIN-DHCP` to the domain by obtaining a dynamic IP lease.<br />
+Configure a printer reservation.
 
 ### Network infrastructure
 | Scope | Subnet | Range | Exclusions | Lease Duration | Default Gateway | DNS Server |
@@ -17,7 +18,7 @@ Join another client machine `WIN-DHCP` to the domain by obtaining a reserved IP 
 - Check `Provide address to this network via DHCP` to be able to fill out the `Subnet IP` field with `192.168.50.0`
 - **Uncheck it right away** - this is a VMware quirk
 - **Set the VMs to this network adapter** (the server and the two clients) so that they share the same subnet
-> This is crucial to prevent VMware's own built-in DHCP service from leasing IP addressess instead of the desired DHCP service on the domain controller.
+> This is crucial to prevent VMware's own built-in DHCP service from leasing IP addresses instead of the desired DHCP service on the domain controller.
 
 <details>
 <summary>View Screenshot</summary>
@@ -29,12 +30,13 @@ Join another client machine `WIN-DHCP` to the domain by obtaining a reserved IP 
 
 ___
 
+
 **1. Install and activate the DHCP role on `DC-01`:**
 - On the `Server Manager` click `Manage` → `Add Roles and Features`
 - Follow the Wizard, then select the `DHCP Server` checkbox
 - When asked, select the `DC-01.lab.local` destination server
 - Once finished, reboot is unnecessary
-- From the `Administrative Tools`, select `DHCP` → right click on `DC-01.lab.local` → `Authorize`
+- From the `Administrative Tools`, select `DHCP` → right-click `DC-01.lab.local` → `Authorize`
 
 <details>
 <summary>View Screenshots</summary>
@@ -52,10 +54,11 @@ ___
 
 ___
 
+
 **2. Create IPv4 scopes:**
 - Expand `DC-01.lab.local` → right click on `IPv4` → `New Scope` → type `Users LAN`
 - According to the [table](#network-infrastructure):
-  - On the `IP Address Range` page, specify the desiderd range and the subnet mask
+  - On the `IP Address Range` page, specify the desired range and the subnet mask
   - Add an exclusion and a lease duration
   - Repeat the steps for `Corporate Voice` and `Guest Wi-Fi`
 
@@ -69,12 +72,13 @@ ___
 
 ___
 
+
 **3. Set scope options:**
-- Expand `Scope [192.168.50.0] User LAN` → right click on `Scope Options` → `Configure Options`
+- Expand `Scope [192.168.50.0] Users LAN` → right click on `Scope Options` → `Configure Options`
 - Check the following options:
   - `003 Router` - enter `192.168.50.254`
   - `006 DNS Servers` - enter `192.168.50.10`
-  - `DNS Domain Name` - enter `lab.local`
+  - `015 DNS Domain Name` - enter `lab.local`
 - Do the same for the other two scopes (with the values from the [table](#network-infrastructure))
 
 <details>
@@ -87,8 +91,9 @@ ___
 
 ___
 
+
 **4. Reserve an IP for a printer:**
-- Expand `Scope [192.168.50.0] User LAN` → right click on `Reservations` → `New Reservation`:
+- Expand `Scope [192.168.50.0] Users LAN` → right-click `Reservations` → `New Reservation`:
   - Reservation name: `Printer-01`
   - IP address: `192.168.50.15`
   - MAC address: any placeholder value
@@ -104,17 +109,18 @@ ___
 </p>
 </details>
 
----
+___
+
 
 **5. Join the `WIN-DHCP` client to the `lab.local` domain:**
 - Within `WIN-DHCP`, run `ipconfig /all` to get networking info:
   - DNS Servers: `192.168.50.10`
-  - DHCP Server: `192.198.50.10`
+  - DHCP Server: `192.168.50.10`
   - Default Gateway: `192.168.50.254`
   - IPv4 Address: should be within the `Users LAN` scope
 - Change the computer name to `WIN-DHCP` and join it to `lab.local`
 - On ADUC, move the `WIN-DHCP` computer object to the `Workstations` OU
-> If everything was set up properly, the domain's DNS server will lease an IPv4 address to the client out of its scope of available addresses: `192.168.50.21` to `192.168.50.200`.
+> If everything was set up properly, the domain's DHCP server will lease an IPv4 address to the client out of its scope of available addresses: `192.168.50.21` to `192.168.50.200`.
 
 <details>
 <summary>View Screenshots</summary>

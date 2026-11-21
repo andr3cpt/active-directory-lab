@@ -1,7 +1,6 @@
 # Active Directory Home Lab
 
-A system administration lab focused on deploying, managing, and securing a Windows Server Active Directory environment using both GUI and CLI tools.<br />
-
+A system administration lab focused on deploying, managing, and securing a Windows Server Active Directory environment using both GUI and CLI tools.
 
 
 ## Lab Setup

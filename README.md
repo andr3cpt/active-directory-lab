@@ -1,7 +1,6 @@
 # Active Directory Home Lab
 
-A system administration lab focused on deploying, managing, and securing a Windows Server Active Directory environment using both GUI and CLI tools.
-
+A systems administration lab focused on deploying, managing, and securing a hybrid Windows Server Active Directory environment with Windows and Linux clients, using GUI and CLI tools.
 
 ## Lab Setup
 
@@ -29,5 +28,6 @@ A system administration lab focused on deploying, managing, and securing a Windo
 | **6** | [Drive Mapping](docs/06-drive-mapping/06-drive-mapping.md) |
 | **7** | [Group Policy and Workstation Hardening](docs/07-GPO-workstation-hardening/07-GPO-workstation-hardening.md) |
 | **8** | [DHCP Configuration and Client Join (DHCP lease)](docs/08-DHCP-config-and-join-lease/08-DHCP-config-and-join-lease.md) |
-| **9** | [Linux Client Join (via SSSD and realmd)](docs/09-linux-sssd-realm-join/09-linux-sssd-realm-join.md) |
+| **9** | [Linux Client Join (via SSSD and `realmd`)](docs/09-linux-sssd-realm-join/09-linux-sssd-realm-join.md) |
+| **10** | [Create a Reverse Lookup Zone and test with `dcdiag`](docs/10-reverse-DNS-and-dcdiag/10-reverse-DNS-and-dcdiag.md) |
 

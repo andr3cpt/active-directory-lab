@@ -4,7 +4,7 @@ Join a Linux VM (in this case ZorinOS) to the domain using SSSD (System Security
 | Tool | Role |
 |---|---|
 | `sssd` | Authenticates users, resolves identities, and caches credentials |
-| `realm` | Discovers domains and joins the machine to the domain |
+| `realmd` | Discovers domains and joins the machine to the domain |
 
 
 ## Overview
@@ -123,7 +123,7 @@ ___
 
 **7. Log in to ZorinOS with an AD user:**
   - Log in with `hsolo` from the terminal with `sudo login`
-  - Log in with `hsolo` from the ZorinOS lockscreen
+  - Alternative: log in with `hsolo` from the ZorinOS lockscreen
 
 <details>
 <summary>View Screenshots</summary>
